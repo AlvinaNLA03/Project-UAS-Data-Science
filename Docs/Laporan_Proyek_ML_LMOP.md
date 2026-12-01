@@ -383,20 +383,28 @@ karena sederhana, cepat, mudah dijelaskan, dan cocok sebagai pembanding awal unt
 
 #### 6.1.2 Hypothesis Space & Inductive Bias  **[M]**
 
-- **Model family / arsitektur:** clustering partisi (partitional), berbasis centroid, hard assignment, tanpa label (unsupervised).
-- **Hypothesis space:** semua pembagian ruang 9 fitur menjadi K = 4 wilayah. Setiap wilayah berbentuk sel Voronoi (konveks), dan batas antarcluster berupa bidang bisektor yang tegak lurus garis penghubung dua centroid
-- **Inductive bias / asumsi:** cluster kira-kira sferis dan kompak, berukuran serta berkepadatan relatif mirip; jarak Euclidean pada fitur terstandarisasi bermakna; setiap sampel masuk tepat satu cluster.
-- **Implikasi terhadap dataset Anda:** belum, karena ukuran cluster sangat timpang 148, 615, 2, dan 740 sampel.
+- **Model family / arsitektur:** Clustering partisi (partitional), berbasis centroid, hard assignment, tanpa label (unsupervised).
+- **Hypothesis space:** Model membagi ruang fitur yang terdiri dari 9 fitur numerik menjadi K = 4 cluster. Setiap cluster membentuk wilayah Voronoi yang bersifat konveks. Batas antarcluster ditentukan berdasarkan jarak terhadap centroid masing-masing cluster.
+- **Inductive bias / asumsi:** K-Means mengasumsikan bahwa cluster cenderung berbentuk sferis, kompak, serta memiliki ukuran dan kepadatan yang relatif mirip. Selain itu, jarak Euclidean pada fitur yang telah distandarisasi dianggap dapat mengukur kemiripan antar data. Setiap sampel hanya dapat menjadi anggota satu cluster.
+- **Implikasi terhadap dataset Anda:** Hasil clustering pada validation set menunjukkan distribusi anggota yang tidak seimbang, yaitu cluster 0 sebanyak 148 sampel, cluster 1 sebanyak 615 sampel, cluster 2 sebanyak 2 sampel, dan cluster 3 sebanyak 740 sampel. Ketimpangan ini menunjukkan bahwa hasil pengelompokan belum merata. Cluster 2 yang hanya memiliki 2 sampel perlu diperiksa lebih lanjut karena mungkin mewakili karakteristik data yang sangat berbeda atau sampel yang terpisah dari kelompok lainnya. Kondisi ini juga menunjukkan bahwa asumsi K-Means mengenai cluster yang memiliki ukuran dan kepadatan relatif mirip belum sepenuhnya tercermin pada hasil pengelompokan dataset.
 
 #### 6.1.3 Implementasi (Ringkas)  **[M]**
 ```python
 from sklearn.cluster import KMeans
 
-K = 4
-model = KMeans(n_clusters=K, init="k-means++", n_init=20,
-               max_iter=300, random_state=42)
-model.fit(X_train)              # hanya data training
-labels = model.predict(X_val) 
+# Membuat model K-Means awal dengan K = 4
+model_awal = KMeans(
+    n_clusters=4,
+    n_init=20,
+    max_iter=300,
+    random_state=42
+)
+
+# Melatih model menggunakan data training
+model_awal.fit(X_train)
+
+# Melakukan prediksi pada data validation
+label_awal = model_awal.predict(X_val) 
 ```
 
 #### 6.1.4 Optimization: Objective, Hyperparameter & Regularisasi  **[O]**
@@ -407,16 +415,16 @@ J = Σₖ Σ_{x∈Cₖ} ‖x − μₖ‖²
 **Parameter yang digunakan:**
 | Parameter | Nilai | Keterangan |
 |---|---|---|
-| `n_clusters` | 4 | Ditetapkan manual, belum diuji dengan pencarian K |
-| `init` | `k-means++` | Inisialisasi centroid awal |
-| `n_init` | 20 | Jumlah percobaan, dipilih hasil dengan inersia terkecil |
-| `max_iter` | 300 | Batas iterasi per percobaan |
-| `random_state` | 42 | Agar hasil dapat direproduksi |
+| `n_clusters` | 2, 3, 4, 5, 6 | Jumlah cluster yang diuji saat tunning |
+| `init` | `k-means++` | Metode inisialisasi centroid (default Scikit-learn) |
+| `n_init` | 10 dan 20 | 10 pada cross-validation, 20 pada model awal dan model hasil tuning |
+| `max_iter` | 300 | Batas maksismum iterasi |
+| `random_state` | 42 | Menjaga hasil agar dapat direproduksi |
 
-Tidak ada tuning hyperparameter. Konfigurasi di atas adalah pengaturan awal.
+Proses tuning dilakukan untuk mencari jumlah cluster (K) terbaik dengan menggunakan metode pencarian sederhana (Grid Search).
 #### 6.1.5 Hasil Awal  **[O → P]**
 
-Evaluasi dilakukan pada validation set (1505 grid-tahun) setelah model dilatih pada training set (4744 grid-tahun).
+Evaluasi model awal K-Means dilakukan dengan menggunakan data validation sebanyak 1.505 grid-tahun. Model dilatih menggunakan data training sebanyak 4.744 grid-tahun dengan jumlah cluster awal sebanyak 4 (K = 4).
 
 | Metrik | Nilai | Arah yang lebih baik |
 |---|---|---|
@@ -424,7 +432,7 @@ Evaluasi dilakukan pada validation set (1505 grid-tahun) setelah model dilatih p
 | Davies-Bouldin | 0.5290 | Makin rendah makin baik |
 | Calinski-Harabasz | 1762.821 | Makin tinggi makin baik |
 
-Inersia pada data training: 17123.239
+Inersia pada data training: 17.123,239.
 
 ### Distribusi Cluster pada Validation Set
 
@@ -436,7 +444,7 @@ Inersia pada data training: 17123.239
 | 3 | 740 | 49.2% |
 | **Total** | **1505** | **100%** |
 
-Silhouette 0,5078 berada di perbatasan antara kategori "lemah" (0,26–0,50) dan "cukup" (0,51–0,70) menurut skala rule-of-thumb Kaufman & Rousseeuw (1990). Nilai ini belum menunjukkan pemisahan cluster yang kuat. Davies-Bouldin (Davies & Bouldin, 1979) dan Calinski-Harabasz (Caliński & Harabasz, 1974) tidak punya ambang absolut, sehingga nilainya hanya bermakna jika dibandingkan dengan K lain atau model lain pada data yang sama
+Berdasarkan hasil evaluasi, model K-Means awal memperoleh Silhouette Score sebesar 0,5078. Nilai tersebut menunjukkan adanya pemisahan cluster yang cukup, tetapi belum terlalu kuat. Davies-Bouldin Index sebesar 0,5290 dan Calinski-Harabasz Score sebesar 1762,821 digunakan sebagai metrik tambahan untuk menilai kualitas pengelompokan.
 
 ### 6.2 Model 2 — ML / Advanced Model
 
