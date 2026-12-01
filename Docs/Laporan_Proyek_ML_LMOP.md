@@ -476,19 +476,23 @@ GMM dipilih sebagai model advanced karena mampu mengelompokkan data dengan pola 
 
 #### 6.2.3 Implementasi (Ringkas)  **[M]**
 ```python
-# Contoh kode
 from sklearn.mixture import GaussianMixture
 
-model_advanced = GaussianMixture(
+# Membuat model GMM awal
+model_awal = GaussianMixture(
     n_components=4,
     covariance_type="full",
-    random_state=42,
-    max_iter=200
+    reg_covar=1e-4,
+    max_iter=200,
+    n_init=1,
+    random_state=42
 )
 
-model_advanced.fit(X_train)
+# Melatih model menggunakan data training
+model_awal.fit(X_train)
 
-cluster_val = model_advanced.predict(X_val)
+# Melakukan prediksi pada data validation
+label_awal = model_awal.predict(X_val)
 ```
 
 #### 6.2.4 Optimization: Hyperparameter Tuning  **[O]**
@@ -506,15 +510,15 @@ cluster_val = model_advanced.predict(X_val)
 - Metode: Grid Search sederhana
 - Search space: n_components = 3, 4, 5 dan covariance_type = full, diag.
 - Skema validasi: Menggunakan validation set.
-- Best parameters: Belum diperoleh karena proses tuning belum dijalankan.
-- Skor validasi sebelum vs sesudah tuning: Diisi berdasarkan hasil evaluasi setelah proses tuning dijalankan.
+- Best parameters: Dipilih berdasarkan kombinasi parameter dengan rata-rata Silhouette Score tertinggi pada proses cross-validation.
+- Skor validasi sebelum vs sesudah tuning: Model GMM awal (4 komponen, full) dibandingkan dengan model hasil tuning menggunakan Silhouette Score, Davies-Bouldin Index, dan Calinski-Harabasz Score pada validation set.
 
 #### 6.2.5 Kontrol Overfitting  **[O]**
 Pengendalian kompleksitas model dilakukan dengan membatasi jumlah komponen Gaussian sebanyak empat dan menetapkan maksimum iterasi sebanyak 200. Selain itu, model hanya dilatih menggunakan data training, sedangkan data validation digunakan untuk mengevaluasi hasil clustering. Pembagian data berdasarkan blok geografis juga membantu mengurangi risiko kebocoran informasi antarwilayah.
 
 #### 6.2.6 Hasil Model  **[O → P]**
 
-**Model Advanced GMM dilatih menggunakan data training dan kemudian diterapkan pada validation set untuk menghasilkan pengelompokan grid-tahun. Hasil prediksi menunjukkan kelompok wilayah berdasarkan kemiripan jumlah catatan, kekayaan taksonomi, serta komposisi kelompok kingdom.**
+Model Advanced GMM dilatih menggunakan data training dan kemudian diterapkan pada validation set untuk menghasilkan pengelompokan grid-tahun. Hasil prediksi menunjukkan kelompok wilayah berdasarkan kemiripan jumlah catatan, kekayaan taksonomi, serta komposisi kelompok kingdom.
 
 #### 6.2.7 Perbandingan Awal Model Baseline vs. Advanced
 
