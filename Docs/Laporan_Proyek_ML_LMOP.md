@@ -524,108 +524,104 @@ Pengendalian kompleksitas model dilakukan dengan membatasi jumlah komponen Gauss
 **Nama Model:** [Nama arsitektur, misal: CNN / LSTM / MLP]
 
 ** (Centang) Jenis Deep Learning: **
-- [ ] Multilayer Perceptron (MLP) - untuk tabular
+- [x] Multilayer Perceptron (MLP) - untuk tabular
 - [ ] Convolutional Neural Network (CNN) - untuk image
 - [ ] Recurrent Neural Network (LSTM/GRU) - untuk sequential/text
 - [ ] Transfer Learning - untuk image
 - [ ] Transformer-based - untuk NLP
-- [ ] Autoencoder - untuk unsupervised
+- [x] Autoencoder - untuk unsupervised
 - [ ] Neural Collaborative Filtering - untuk recommender
 
 **Alasan Pemilihan:**  
-[Mengapa arsitektur ini cocok untuk dataset Anda?]
+Di pilih karena dataset berbentuk tabel dengan sembilan fitur numerik. Model ini dapat mempelajari pola hubungan antarfitur dan membangun kembali data masukan tanpa membutuhkan label kelas.
 
 #### 6.3.2 Arsitektur Model, Hypothesis Space & Inductive Bias  **[M]**
 
-**Inductive bias arsitektur:** [misal: CNN → lokalitas & translation invariance; LSTM → ketergantungan sekuensial; MLP → tanpa asumsi struktur]  
-**Hypothesis space:** [kapasitas model: jumlah layer, unit, parameter]
+**Inductive bias arsitektur:** MLP menggunakan beberapa layer neuron yang saling terhubung untuk mempelajari hubungan antarfitur. Model tidak memiliki asumsi khusus mengenai struktur gambar atau urutan waktu sehingga sesuai untuk data tabular. Autoencoder dilatih agar hasil keluaran mendekati data masukan.
+
+**Hypothesis space:** Model menggunakan empat layer Dense dengan jumlah neuron 16, 8, 16, dan 9. Model memiliki total 593 parameter yang dapat dipelajari (trainable parameters).
 
 **Deskripsi Layer:**
 
-[Jelaskan arsitektur secara detail atau buat tabel]
+| No. | Layer        | Jumlah Neuron | Output Shape | Parameter |
+| --- | ------------ | ------------: | ------------ | --------: |
+| 1   | Input        | 9             | (None, 9)    | 0         |
+| 2   | Dense 1      | 16            | (None, 16)   | 160       |
+| 3   | Dense 2      | 8             | (None, 8)    | 136       |
+| 4   | Dense 3      | 16            | (None, 16)   | 144       |
+| 5   | Output Dense | 9             | (None, 9)    | 153       |
+|     | **Total**    |               |              | **593**   |
 
-**Contoh:**
-```
-1. Input Layer: shape (224, 224, 3)
-2. Conv2D: 32 filters, kernel (3,3), activation='relu'
-3. MaxPooling2D: pool size (2,2)
-4. Conv2D: 64 filters, kernel (3,3), activation='relu'
-5. MaxPooling2D: pool size (2,2)
-6. Flatten
-7. Dense: 128 units, activation='relu'
-8. Dropout: 0.5
-9. Dense: 10 units, activation='softmax'
 
-Total parameters: [jumlah]
-Trainable parameters: [jumlah]
+Total parameters: 593
+Trainable parameters: 593
 ```
 
 #### 6.3.3 Input & Preprocessing Khusus  **[M]**
 
-**Input shape:** [Sebutkan dimensi input]  
+**Input shape:** 9  
 **Preprocessing khusus untuk DL:**
-- [Sebutkan preprocessing khusus seperti normalisasi, augmentasi, dll.]
-
+- Menggunakan data hasil standardisasi dari Notebook 02 sehingga tidak perlu melakukan normalisasi ulang.
+- Data diubah ke tipe numerik float32 sebelum digunakan dalam model.
+- Augmentasi tidak diterapkan karena dataset berbentuk tabular. Penambahan atau perubahan data secara buatan berisiko mengubah karakteristik catatan keanekaragaman hayati.
 #### 6.3.4 Optimization: Konfigurasi Training  **[O]**
 
 **Training Configuration:**
 ```
-- Optimizer: Adam / SGD / RMSprop
-- Learning rate: [nilai]
-- Loss function: [categorical_crossentropy / mse / binary_crossentropy / etc.]
-- Metrics: [accuracy / mae / etc.]
-- Batch size: [nilai]
-- Epochs: [nilai]
-- Validation split: [nilai] atau menggunakan validation set terpisah
-- Callbacks: [EarlyStopping, ModelCheckpoint, ReduceLROnPlateau, etc.]
-- Regularisasi: [Dropout / L2 / BatchNorm / augmentasi]
+- Optimizer: Adam 
+- Learning rate: 0.001 (Exp-1) dan 0.0005 (Exp-2)
+- Loss function: Mean Squared Error (MSE)
+- Metrics: Mean Absolute Error (MAE)
+- Batch size: 256
+- Epochs: 20
+- Validation split: Menggunakan validation set terpisah
+- Callbacks: -
+- Regularisasi: -
 ```
 
 **Eksperimen optimasi (minimal 2 konfigurasi dibandingkan):**
 
-| Eksperimen | Learning Rate | Batch Size | Regularisasi | Val Loss | Val Metric |
-|------------|---------------|------------|--------------|----------|------------|
-| Exp-1 | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Exp-2 | [ ] | [ ] | [ ] | [ ] | [ ] |
+| **Eksperimen** | **Learning Rate** | **Batch Size** | **Regularisasi** | **Val Loss** | **Val Metric (MAE)** |
+|----------------|------------------:|---------------:|------------------|-------------:|---------------------:|
+| Exp-1          | 0.0010            | 256            | Tidak ada        | 0.322122     | 0.135616             |
+| Exp-2          | 0.0005            | 256            | Tidak ada        | 0.391445     | 0.216506             |
 
 #### 6.3.5 Implementasi (Ringkas)  **[M + O]**
 
-**Framework:** TensorFlow/Keras / PyTorch
+**Framework:** TensorFlow/Keras 
 ```python
 # Contoh kode TensorFlow/Keras
-import tensorflow as tf
-from tensorflow import keras
-
-model_dl = keras.Sequential([
-    keras.layers.Dense(128, activation='relu', input_shape=(input_dim,)),
-    keras.layers.Dropout(0.3),
-    keras.layers.Dense(64, activation='relu'),
-    keras.layers.Dropout(0.3),
-    keras.layers.Dense(num_classes, activation='softmax')
+model = Sequential([
+    Input(shape=(jumlah_fitur,)),
+    Dense(16, activation="relu"),
+    Dense(8, activation="relu"),
+    Dense(16, activation="relu"),
+    Dense(jumlah_fitur, activation="linear")
 ])
 
-model_dl.compile(
-    optimizer='adam',
-    loss='categorical_crossentropy',
-    metrics=['accuracy']
+model.compile(
+    optimizer="adam",
+    loss="mse",
+    metrics=["mae"]
 )
 
-history = model_dl.fit(
-    X_train, y_train,
-    validation_split=0.2,
-    epochs=50,
-    batch_size=32,
-    callbacks=[early_stopping]
+history = model.fit(
+    X_train,
+    X_train,
+    validation_data=(X_val, X_val),
+    epochs=20,
+    batch_size=256,
+    verbose=1
 )
 ```
 
 #### 6.3.6 Training Process & Diagnosis Optimasi  **[O]**
 
 **Training Time:**  
-[Sebutkan waktu training total, misal: 15 menit]
+Waktu total training belum dicatat secara terpisah pada notebook. Proses training Exp-1 dan Exp-2 berhasil menyelesaikan masing-masing 20 epoch tanpa error.
 
 **Computational Resource:**  
-[CPU / GPU, platform: Local / Google Colab / Kaggle]
+GPU
 
 **Training History Visualization:**
 
@@ -636,14 +632,25 @@ history = model_dl.fit(
 2. **Training & Validation Accuracy/Metric** per epoch
 
 **Analisis Training:**
-- Apakah model mengalami overfitting? [Ya/Tidak, jelaskan]
-- Apakah model sudah converge? [Ya/Tidak, jelaskan]
-- Apakah perlu lebih banyak epoch? [Ya/Tidak, jelaskan]
-- Apakah learning rate sesuai (loss stabil/osilasi/lambat)? [Jelaskan]
+- Apakah model mengalami overfitting? Tidak, belum terlihat indikasi overfitting karena Training Loss dan Validation Loss sama-sama menurun selama 20 epoch.
+- Apakah model sudah converge? Belum sepenuhnya, karena nilai loss masih mengalami penurunan pada epoch terakhir.
+- Apakah perlu lebih banyak epoch? Ya, dapat dicoba menambah epoch untuk melihat apakah performa model masih bisa meningkat.
+- Apakah learning rate sesuai (loss stabil/osilasi/lambat)? Ya, learning rate 0.001 lebih baik dibandingkan 0.0005 karena menghasilkan Validation Loss dan MAE yang lebih rendah.
 
 #### 6.3.7 Model Summary
 ```
-[Paste model.summary() output atau rangkuman arsitektur]
+Model: "sequential_2"
+
+Layer (type)       Output Shape       Param #
+================================================
+dense_8 (Dense)    (None, 16)         160
+dense_9 (Dense)    (None, 8)          136
+dense_10 (Dense)   (None, 16)         144
+dense_11 (Dense)   (None, 9)          153
+================================================
+Total params:          593 (2.32 KB)
+Trainable params:      593 (2.32 KB)
+Non-trainable params:    0 (0.00 B)
 ```
 
 ---
