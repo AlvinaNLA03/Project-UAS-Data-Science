@@ -625,11 +625,14 @@ GPU
 
 **Training History Visualization:**
 
-[Insert plot loss dan accuracy/metric per epoch]
-
 **Contoh visualisasi yang WAJIB:**
 1. **Training & Validation Loss** per epoch
-2. **Training & Validation Accuracy/Metric** per epoch
+   
+<img src="/IMG/Training dan validation loss.png" width="300" alt="grafik">
+
+3. **Training & Validation Accuracy/Metric** per epoch
+<img src="/IMG/Training dan validation MAE.png" width="300" alt="grafik">
+
 
 **Analisis Training:**
 - Apakah model mengalami overfitting? Tidak, belum terlihat indikasi overfitting karena Training Loss dan Validation Loss sama-sama menurun selama 20 epoch.
