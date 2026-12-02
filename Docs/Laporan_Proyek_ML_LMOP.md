@@ -2,7 +2,7 @@
 ## INFORMASI PROYEK
 
 **Judul Proyek:**  
-[(Contoh: "Klasifikasi Penyakit Daun Menggunakan CNN", "Prediksi Harga Rumah dengan Machine Learning", "Analisis Sentimen Ulasan Produk")]
+Analisis Pola Persebaran Catatan Keanekaragaman Hayati di Indonesia Menggunakan Metode Clustering.
 
 **Nama Mahasiswa:** <br> 1.Alvina Nur L.A <br> 2.Julyo Firnanda <br> 3.Nadia Tifara S   
 **NIM:** <br> (244311003) <br> (244311016) <br> (244311022)  
