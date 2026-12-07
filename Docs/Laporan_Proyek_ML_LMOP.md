@@ -576,27 +576,29 @@ Trainable parameters: 593
 - Menggunakan data hasil standardisasi dari Notebook 02 sehingga tidak perlu melakukan normalisasi ulang.
 - Data diubah ke tipe numerik float32 sebelum digunakan dalam model.
 - Augmentasi tidak diterapkan karena dataset berbentuk tabular. Penambahan atau perubahan data secara buatan berisiko mengubah karakteristik catatan keanekaragaman hayati.
+
 #### 6.3.4 Optimization: Konfigurasi Training  **[O]**
 
 **Training Configuration:**
-```
-- Optimizer: Adam 
+
+- Optimizer: Adam
 - Learning rate: 0.001 (Exp-1) dan 0.0005 (Exp-2)
 - Loss function: Mean Squared Error (MSE)
 - Metrics: Mean Absolute Error (MAE)
 - Batch size: 256
-- Epochs: 20
-- Validation split: Menggunakan validation set terpisah
-- Callbacks: -
-- Regularisasi: -
+- Epochs: Maksimal 50 epoch
+- Validation split: Menggunakan validation set terpisah dari Notebook 02
+- Callbacks: EarlyStopping dan ModelCheckpoint
+- Early Stopping: monitor val_loss, patience 5, min_delta 0.0001
+- Regularisasi: Tidak menggunakan regularisasi eksplisit
 ```
 
 **Eksperimen optimasi (minimal 2 konfigurasi dibandingkan):**
 
 | **Eksperimen** | **Learning Rate** | **Batch Size** | **Regularisasi** | **Val Loss** | **Val Metric (MAE)** |
 |----------------|------------------:|---------------:|------------------|-------------:|---------------------:|
-| Exp-1          | 0.0010            | 256            | Tidak ada        | 0.322122     | 0.135616             |
-| Exp-2          | 0.0005            | 256            | Tidak ada        | 0.391445     | 0.216506             |
+| Exp-1          | 0.0010            | 256            | Tidak ada        | 0.010553     | 0.062694             |
+| Exp-2          | 0.0005            | 256            | Tidak ada        | 0.151279     | 0.112683             |
 
 #### 6.3.5 Implementasi (Ringkas)  **[M + O]**
 
@@ -630,7 +632,7 @@ history = model.fit(
 #### 6.3.6 Training Process & Diagnosis Optimasi  **[O]**
 
 **Training Time:**  
-Waktu total training belum dicatat secara terpisah pada notebook. Proses training Exp-1 dan Exp-2 berhasil menyelesaikan masing-masing 20 epoch tanpa error.
+Waktu training model final adalah 17.65 detik dengan jumlah epoch sebanyak 50. Sementara itu, waktu training pada eksperimen pertama adalah 22.41 detik dan eksperimen kedua 13.65 detik.
 
 **Computational Resource:**  
 GPU
@@ -647,10 +649,10 @@ GPU
 
 
 **Analisis Training:**
-- Apakah model mengalami overfitting? Tidak, belum terlihat indikasi overfitting karena Training Loss dan Validation Loss sama-sama menurun selama 20 epoch.
-- Apakah model sudah converge? Belum sepenuhnya, karena nilai loss masih mengalami penurunan pada epoch terakhir.
+- Apakah model mengalami overfitting? Belum terlihat indikasi overfitting yang kuat karena Training Loss dan Validation Loss sama-sama menurun serta memiliki selisih yang sangat kecil pada epoch terbaik.
+- Apakah model sudah converge? Belum sepenuhnya, karena Validation Loss terbaik masih diperoleh pada epoch terakhir, yaitu epoch ke-50, dan kurva masih menunjukkan penurunan.
 - Apakah perlu lebih banyak epoch? Ya, dapat dicoba menambah epoch untuk melihat apakah performa model masih bisa meningkat.
-- Apakah learning rate sesuai (loss stabil/osilasi/lambat)? Ya, learning rate 0.001 lebih baik dibandingkan 0.0005 karena menghasilkan Validation Loss dan MAE yang lebih rendah.
+- Apakah learning rate sesuai (loss stabil/osilasi/lambat)? Learning rate 0.001 memberikan hasil lebih baik dibandingkan 0.0005 karena menghasilkan Validation Loss sebesar 0.010553 dan MAE sebesar 0.062694 pada eksperimen pertama.
 
 #### 6.3.7 Model Summary
 ```
