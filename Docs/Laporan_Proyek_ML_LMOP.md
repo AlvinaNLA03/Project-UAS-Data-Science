@@ -682,47 +682,18 @@ Non-trainable params:    0 (0.00 B)
 
 ### 7.1 Metrik Evaluasi
 
-**Pilih metrik yang sesuai dengan jenis tugas:**
-
-#### **Untuk Klasifikasi:**
-- **Accuracy**: Proporsi prediksi yang benar
-- **Precision**: TP / (TP + FP)
-- **Recall**: TP / (TP + FN)
-- **F1-Score**: Harmonic mean dari precision dan recall
-- **ROC-AUC**: Area under ROC curve
-- **Confusion Matrix**: Visualisasi prediksi
-
-#### **Untuk Regresi:**
-- **MSE (Mean Squared Error)**: Rata-rata kuadrat error
-- **RMSE (Root Mean Squared Error)**: Akar dari MSE
-- **MAE (Mean Absolute Error)**: Rata-rata absolute error
-- **R² Score**: Koefisien determinasi
-- **MAPE (Mean Absolute Percentage Error)**: Error dalam persentase
-
-#### **Untuk NLP (Text Classification):**
-- **Accuracy**
-- **F1-Score** (terutama untuk imbalanced data)
-- **Precision & Recall**
-- **Perplexity** (untuk language models)
-
-#### **Untuk Computer Vision:**
-- **Accuracy**
-- **IoU (Intersection over Union)** - untuk object detection/segmentation
-- **Dice Coefficient** - untuk segmentation
-- **mAP (mean Average Precision)** - untuk object detection
+**Pada penelitian ini, kami menggunakan metode unsupervised learning dengan teknik clustering. Oleh karena itu, metrik evaluasi yang digunakan berfokus pada kualitas hasil pengelompokan data, bukan pada ketepatan prediksi seperti pada klasifikasi.**
 
 #### **Untuk Clustering:**
-- **Silhouette Score**
-- **Davies-Bouldin Index**
-- **Calinski-Harabasz Index**
+- **Silhouette Score: Digunakan untuk mengukur seberapa baik suatu data berada di dalam kelompoknya dibandingkan dengan kelompok lain. Nilai yang semakin tinggi menunjukkan bahwa cluster semakin baik dan terpisah dengan jelas.**
+- **Davies-Bouldin Index: Digunakan untuk mengukur tingkat kemiripan antarcluster berdasarkan jarak dan penyebaran data. Nilai yang semakin rendah menunjukkan bahwa cluster semakin baik karena data dalam kelompok lebih rapat dan antarkelompok lebih terpisah.**
+- **Calinski-Harabasz Index: Digunakan untuk membandingkan penyebaran data antarkelompok dengan penyebaran data di dalam kelompok. Nilai yang semakin tinggi menunjukkan kualitas cluster yang semakin baik.**
 
-#### **Untuk Recommender System:**
-- **RMSE**
-- **Precision@K**
-- **Recall@K**
-- **NDCG (Normalized Discounted Cumulative Gain)**
+**Selain ketiga metrik tersebut, kami juga menggunakan Mean Squared Error (MSE) dan Mean Absolute Error (MAE) untuk mengevaluasi hasil rekonstruksi pada model MLP Autoencoder. Kedua metrik ini digunakan untuk melihat seberapa besar perbedaan antara data asli dengan data hasil rekonstruksi. Hasilnya dilaporkan secara terpisah dan tidak digunakan sebagai penilaian utama kualitas clustering.**
 
-**Justifikasi pemilihan metrik:** [Mengapa metrik ini selaras dengan Objective di Bab 3.2? Mengapa accuracy saja cukup/tidak cukup?]
+**Justifikasi pemilihan metrik: Metrik tersebut dipilih karena sesuai dengan tujuan penelitian Bab 3.2, yaitu mengelompokkan data biodiversitas berdasarkan wilayah dan tahun pengamatan. Silhouette Score, Davies-Bouldin Index, dan Calinski-Harabasz Index digunakan untuk menilai kualitas cluster dari segi pemisahan dan kerapatan data.
+
+Accuracy tidak digunakan karena dataset tidak memiliki label kelas sebenarnya (ground truth) dan penelitian ini termasuk unsupervised learning. Evaluasi dilakukan dengan membandingkan tiga model, yaitu K-Means, GMM, dan MLP Autoencoder + K-Means menggunakan sembilan fitur yang sama pada data test.** 
 
 ### 7.2 Hasil Evaluasi Model (pada Test Set)
 
@@ -733,10 +704,9 @@ Non-trainable params:    0 (0.00 B)
 **Metrik:**
 ```
 [Tuliskan hasil metrik, contoh:]
-- Accuracy: 0.75
-- Precision: 0.73
-- Recall: 0.76
-- F1-Score: 0.74
+- Silhouette Score: 0.5401
+- Davies-Bouldin Index: 0.4393
+- Calinski-Harabasz Index: 1032.6523
 ```
 
 **Confusion Matrix / Visualization:**  
@@ -746,10 +716,9 @@ Non-trainable params:    0 (0.00 B)
 
 **Metrik:**
 ```
-- Accuracy: 0.85
-- Precision: 0.84
-- Recall: 0.86
-- F1-Score: 0.85
+- Silhouette Score: 0.1782
+- Davies-Bouldin Index: 1.3514
+- Calinski-Harabasz Index: 282.0772
 ```
 
 **Confusion Matrix / Visualization:**  
@@ -762,10 +731,9 @@ Non-trainable params:    0 (0.00 B)
 
 **Metrik:**
 ```
-- Accuracy: 0.89
-- Precision: 0.88
-- Recall: 0.90
-- F1-Score: 0.89
+- Silhouette Score: 0.5078
+- Davies-Bouldin Index: 0.6440
+- Calinski-Harabasz Index: 956.1663
 ```
 
 **Confusion Matrix / Visualization:**  
@@ -777,15 +745,11 @@ Non-trainable params:    0 (0.00 B)
 **Test Set Predictions:**  
 [Tampilkan minimal 5 contoh prediksi benar dan salah]
 
-### 7.3 Perbandingan Ketiga Model
-
-**Tabel Perbandingan:**
-
-| Model | Accuracy | Precision | Recall | F1-Score | Training Time | Inference Time |
-|-------|----------|-----------|--------|----------|---------------|----------------|
-| Baseline (Model 1) | 0.75 | 0.73 | 0.76 | 0.74 | 2s | 0.01s |
-| Advanced (Model 2) | 0.85 | 0.84 | 0.86 | 0.85 | 30s | 0.05s |
-| Deep Learning (Model 3) | 0.89 | 0.88 | 0.90 | 0.89 | 15min | 0.1s |
+| Model | Silhouette Score | Davies-Bouldin Index | Calinski-Harabasz Index | Training Time | Inference Time |
+|---|---:|---:|---:|---:|---:|
+| Baseline (K-Means) | 0.54014 | 0.43932 | 1032.65234 | 0.62841 s | 0.00057 s |
+| Advanced (GMM) | 0.17821 | 1.35143 | 282.07718 | 0.29268 s | 0.00060 s |
+| Deep Learning (MLP Autoencoder + K-Means) | 0.50782 | 0.64396 | 956.16632 | 13.51952 s | 0.12581 s |
 
 **Visualisasi Perbandingan:**  
 [Insert bar chart atau plot perbandingan metrik]
@@ -814,13 +778,50 @@ Non-trainable params:    0 (0.00 B)
 
 ### 7.5 Umpan Balik Lifecycle (Iterasi L → M → O)
 
-Jelaskan minimal **satu** iterasi perbaikan berdasarkan hasil evaluasi:
 
-| Temuan dari Evaluasi [P] | Tahap yang Diperbaiki | Tindakan | Dampak pada Metrik |
-|--------------------------|-----------------------|----------|--------------------|
-| [misal: recall kelas minoritas rendah] | [L] data | [misal: class weight / SMOTE] | [ ... ] |
-| [misal: gap train-val besar] | [O] optimasi | [misal: tambah dropout, early stopping] | [ ... ] |
-| [misal: model terlalu sederhana] | [M] desain | [misal: tambah layer / ganti arsitektur] | [ ... ] |
+### 7.4 Analisis Hasil
+
+**1. Model Terbaik**
+
+Berdasarkan hasil evaluasi, K-Means menjadi model terbaik karena memperoleh Silhouette Score sebesar 0.54014, Davies-Bouldin Index sebesar 0.43932, dan Calinski-Harabasz Index sebesar 1032.65234. Hasil tersebut menunjukkan bahwa K-Means mampu membentuk cluster yang lebih baik dibandingkan GMM dan MLP Autoencoder + K-Means.
+
+**2. Perbandingan dengan Baseline**
+
+Dibandingkan K-Means sebagai baseline, MLP Autoencoder + K-Means memperoleh hasil yang cukup mendekati, tetapi belum mampu meningkatkan kualitas clustering. Sementara itu, GMM memperoleh nilai evaluasi yang lebih rendah. Dengan demikian, penggunaan model yang lebih kompleks belum tentu menghasilkan clustering yang lebih baik pada dataset ini.
+
+**3. Trade-off**
+
+Setiap model memiliki kelebihan dan kekurangan. GMM memiliki waktu training paling singkat, yaitu 0.29268 detik, tetapi kualitas clustering-nya paling rendah. K-Means membutuhkan waktu 0.62841 detik dan menghasilkan kualitas clustering terbaik. Sementara itu, MLP Autoencoder + K-Means membutuhkan waktu paling lama, yaitu 13.51952 detik, karena harus melakukan proses pembelajaran dan ekstraksi fitur sebelum clustering. Dari hasil tersebut, K-Means memberikan keseimbangan terbaik antara kualitas clustering dan waktu komputasi.
+
+**4. Error Analysis**
+
+Pada clustering, kesalahan tidak dapat dinilai menggunakan prediksi benar atau salah karena tidak tersedia label kelas sebenarnya. Oleh karena itu, analisis dilakukan terhadap data dengan nilai Silhouette rendah atau negatif. Data tersebut menunjukkan bahwa posisinya sulit dipisahkan dari cluster lain karena memiliki karakteristik yang berdekatan.
+
+Pada model MLP Autoencoder + K-Means, beberapa sampel dengan nilai Silhouette terendah adalah:
+
+| Grid ID | Tahun | Cluster | Silhouette |
+|---|---:|---:|---:|
+| -12_212 | 2022 | 3 | -0.34654 |
+| -2_245 | 2020 | 0 | -0.30555 |
+| 4_199 | 2024 | 0 | -0.30110 |
+| -14_222 | 2024 | 0 | -0.28664 |
+| 4_197 | 2022 | 0 | -0.28613 |
+
+**5. Overfitting/Underfitting & Generalization Gap**
+
+Berdasarkan perbandingan validation dan test, nilai Silhouette ketiga model mengalami peningkatan pada test set. MLP Autoencoder + K-Means memiliki selisih Silhouette paling kecil, yaitu 0.00826, sehingga hasilnya relatif konsisten antara validation dan test.
+
+Namun, notebook belum menghitung metrik clustering pada training set. Oleh karena itu, kesimpulan overfitting atau underfitting belum dapat ditentukan secara menyeluruh. Hasil validation dan test hanya menunjukkan bahwa performa clustering relatif terjaga pada data yang belum digunakan saat pelatihan.
+
+**6. Kesesuaian Inductive Bias**
+
+Setiap model memiliki asumsi atau karakteristik yang berbeda. K-Means mengelompokkan data berdasarkan jarak ke pusat cluster dan cenderung cocok untuk kelompok yang relatif kompak. Hasil evaluasi menunjukkan bahwa asumsi ini cukup sesuai dengan pola data yang digunakan.
+
+GMM mengasumsikan data berasal dari beberapa distribusi Gaussian. Namun, hasil evaluasinya lebih rendah dibandingkan model lain. Hal ini menunjukkan bahwa asumsi distribusi Gaussian yang digunakan belum mampu menggambarkan pola data dengan baik.
+
+Sementara itu, MLP Autoencoder + K-Means menggunakan Autoencoder untuk meringkas sembilan fitur menjadi delapan dimensi sebelum dikelompokkan. Hasilnya cukup baik dan mendekati K-Means, tetapi prosesnya membutuhkan waktu lebih lama.
+
+Secara keseluruhan, hasil penelitian menunjukkan bahwa K-Means menjadi pendekatan yang paling sesuai untuk melakukan clustering data biodiversitas pada penelitian ini.
 
 ---
 
