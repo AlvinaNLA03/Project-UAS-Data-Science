@@ -498,21 +498,26 @@ label_awal = model_awal.predict(X_val)
 #### 6.2.4 Optimization: Hyperparameter Tuning  **[O]**
 
 **Parameter yang digunakan:**
-```
-[Tuliskan parameter penting, contoh:]
-- n_components: 4
-- covariance_type: full
-- random_state: 42
-- max_iter: 200
-```
+
+| **Parameter** | **Nilai Model Awal** | **Variasi yang Diuji** | **Hasil Terbaik** |
+|---|---|---|---|
+| n_components | 4 | 3, 4, 5 | 5 |
+| covariance_type | full | full, diag, tied, spherical | tied |
+| max_iter | 200 | 100, 200, 300 | 300 |
+| n_init | 1 | 1, 5 | 5 |
+| reg_covar | 0.0001 | 0.0001, 0.001 | 0.001 |
+| init_params | kmeans | kmeans (tetap) | kmeans |
+| random_state | 42 | 42 (tetap) | 42 |
+
+
 
 **Hyperparameter Tuning (WAJIB minimal 1 metode sederhana):**
 - Metode: Grid Search sederhana
-- Search space: n_components = 3, 4, 5 dan covariance_type = full, diag.
-- Skema validasi: Menggunakan validation set.
-- Best parameters: Dipilih berdasarkan kombinasi parameter dengan rata-rata Silhouette Score tertinggi pada proses cross-validation.
-- Skor validasi sebelum vs sesudah tuning: Model GMM awal (4 komponen, full) dibandingkan dengan model hasil tuning menggunakan Silhouette Score, Davies-Bouldin Index, dan Calinski-Harabasz Score pada validation set.
-
+- Search space: n_components: 3, 4, 5, covariance_type: full, diag, tied, spherical,max_iter: 100, 200, 300, n_init: 1, 5, reg_covar: 0.0001, 0.001, init_params: kmeans, random_state: 42.
+- Skema validasi: Menggunakan GroupKFold sebanyak 5 fold berdasarkan pengelompokan geografis dengan blok wilayah 2° pada data training.
+- Best parameters: n_components: 5, covariance_type: tied, max_iter: 300, n_init: 5, reg_covar: 0.001, init_params: kmeans, random_state: 42.
+- Skor validasi sebelum vs sesudah tuning: Model GMM awal menggunakan 4 komponen dan covariance type full, sedangkan model setelah tuning menggunakan 5 komponen dan covariance type tied beserta parameter terbaik lainnya.
+  
 #### 6.2.5 Kontrol Overfitting  **[O]**
 Pengendalian kompleksitas model dilakukan dengan membatasi jumlah komponen Gaussian sebanyak empat dan menetapkan maksimum iterasi sebanyak 200. Selain itu, model hanya dilatih menggunakan data training, sedangkan data validation digunakan untuk mengevaluasi hasil clustering. Pembagian data berdasarkan blok geografis juga membantu mengurangi risiko kebocoran informasi antarwilayah.
 
@@ -522,10 +527,11 @@ Model Advanced GMM dilatih menggunakan data training dan kemudian diterapkan pad
 
 #### 6.2.7 Perbandingan Awal Model Baseline vs. Advanced
 
-| Model | Silhouette Score | Davies-Bouldin Index | Calinski-Harabasz Score |
-|---|---:|---:|---:|
-| K-Means Baseline | 0.5078 | 0.5290 | 1762.8210 |
-| GMM Advanced	 | 0.1945 | 1.1568 | 546.6199 |
+| **Metrik Evaluasi** | **GMM Sebelum Tuning** | **GMM Setelah Tuning** |
+|---|---:|---:|
+| Silhouette Score | 0.1321 | 0.4664 |
+| Davies-Bouldin Index | 1.7663 | 0.4440 |
+| Calinski-Harabasz Index | 424.5667 | 1392.4817 |
 
 ---
 
