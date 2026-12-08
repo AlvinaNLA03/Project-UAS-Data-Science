@@ -703,10 +703,9 @@ Accuracy tidak digunakan karena dataset tidak memiliki label kelas sebenarnya (g
 
 **Metrik:**
 ```
-[Tuliskan hasil metrik, contoh:]
-- Silhouette Score: 0.5401
-- Davies-Bouldin Index: 0.4393
-- Calinski-Harabasz Index: 1032.6523
+- Silhouette Score: 0.54014
+- Davies-Bouldin Index: 0.43932
+- Calinski-Harabasz Index: 1032.65234
 ```
 
 **Confusion Matrix / Visualization:**  
@@ -716,9 +715,9 @@ Accuracy tidak digunakan karena dataset tidak memiliki label kelas sebenarnya (g
 
 **Metrik:**
 ```
-- Silhouette Score: 0.1782
-- Davies-Bouldin Index: 1.3514
-- Calinski-Harabasz Index: 282.0772
+- Silhouette Score: 0.46911
+- Davies-Bouldin Index: 0.57727
+- Calinski-Harabasz Index: 562.82550
 ```
 
 **Confusion Matrix / Visualization:**  
@@ -731,9 +730,9 @@ Accuracy tidak digunakan karena dataset tidak memiliki label kelas sebenarnya (g
 
 **Metrik:**
 ```
-- Silhouette Score: 0.5078
-- Davies-Bouldin Index: 0.6440
-- Calinski-Harabasz Index: 956.1663
+- Silhouette Score: 0.51693
+- Davies-Bouldin Index: 0.55574
+- Calinski-Harabasz Index: 1103.44641
 ```
 
 **Confusion Matrix / Visualization:**  
@@ -745,11 +744,11 @@ Accuracy tidak digunakan karena dataset tidak memiliki label kelas sebenarnya (g
 **Test Set Predictions:**  
 [Tampilkan minimal 5 contoh prediksi benar dan salah]
 
-| Model | Silhouette Score | Davies-Bouldin Index | Calinski-Harabasz Index | Training Time | Inference Time |
+| **Model** | **Silhouette Score** | **Davies-Bouldin Index** | **Calinski-Harabasz Index** | **Training Time** | **Inference Time** |
 |---|---:|---:|---:|---:|---:|
-| Baseline (K-Means) | 0.54014 | 0.43932 | 1032.65234 | 0.62841 s | 0.00057 s |
-| Advanced (GMM) | 0.17821 | 1.35143 | 282.07718 | 0.29268 s | 0.00060 s |
-| Deep Learning (MLP Autoencoder + K-Means) | 0.50782 | 0.64396 | 956.16632 | 13.51952 s | 0.12581 s |
+| Baseline (K-Means) | 0.54014 | 0.43932 | 1032.65234 | 0.20025 s | 0.00061 s |
+| Advanced (GMM) | 0.46911 | 0.57727 | 562.82550 | 1.06310 s | 0.00115 s |
+| Deep Learning (MLP Autoencoder + K-Means) | 0.51693 | 0.55574 | 1103.44641 | 13.70411 s | 0.14997 s |
 
 **Visualisasi Perbandingan:**  
 [Insert bar chart atau plot perbandingan metrik]
@@ -759,25 +758,29 @@ Accuracy tidak digunakan karena dataset tidak memiliki label kelas sebenarnya (g
 **Interpretasi:**
 
 1. **Model Terbaik:**  
-   [Sebutkan model mana yang terbaik dan mengapa]
+K-Means tetap menjadi model terbaik karena memperoleh Silhouette tertinggi dan Davies-Bouldin terendah. Namun, MLP  Autoencoder + K-Means memperoleh Calinski-Harabasz tertinggi.
 
 2. **Perbandingan dengan Baseline:**  
-   [Jelaskan peningkatan performa dari baseline ke model lainnya]
+GMM mengalami peningkatan cukup besar setelah tuning diperbarui. Hasilnya sekarang lebih baik daripada hasil GMM pada evaluasi sebelumnya, meskipun masih belum mengungguli K-Means.
 
-3. **Trade-off:**  
-   [Jelaskan trade-off antara performa vs kompleksitas vs waktu training]
+4. **Trade-off:**  
+K-Means tetap paling efisien dari sisi waktu training dan inference. Deep Learning membutuhkan waktu lebih lama, tetapi menghasilkan nilai Calinski-Harabasz tertinggi.
+5. **Error Analysis:**  
+Masih terdapat beberapa data yang sulit dikelompokkan karena memiliki karakteristik mirip dengan cluster lain. K-Means memiliki pemisahan cluster yang lebih baik dibandingkan model lainnya.
 
-4. **Error Analysis:**  
-   [Jelaskan jenis kesalahan yang sering terjadi, kasus yang sulit diprediksi]
+6. **Overfitting/Underfitting & Generalization Gap:**  
+Hasil validation dan test menunjukkan perbedaan nilai yang relatif kecil. Namun, overfitting atau underfitting belum dapat dipastikan karena evaluasi clustering pada data training belum dilakukan.
+7. **Kesesuaian Inductive Bias:**  
+K-Means paling sesuai dengan pola data karena memiliki nilai Silhouette tertinggi (0,5401) dan Davies-Bouldin terendah (0,4393). MLP unggul pada Calinski-Harabasz, sedangkan GMM memiliki hasil evaluasi lebih rendah dibandingkan kedua model lainnya.
 
-5. **Overfitting/Underfitting & Generalization Gap:**  
-   [Bandingkan performa train vs validation vs test; analisis apakah model overfitting atau underfitting]
-
-6. **Kesesuaian Inductive Bias:**  
-   [Apakah asumsi tiap model (Bab 6.x.2) terbukti sesuai dengan data? Jelaskan dengan bukti hasil]
+| Model | Silhouette Score | Davies-Bouldin Index | Calinski-Harabasz Index |
+|---|---:|---:|---:|
+| K-Means Tuned | **0.54014** | **0.43932** | 1032.65234 |
+| GMM Tuned | 0.46911 | 0.57727 | 562.82550 |
+| MLP Autoencoder + K-Means | 0.51693 | 0.55574 | **1103.44641** |
 
 ### 7.5 Umpan Balik Lifecycle (Iterasi L → M → O)
-
+Hasil evaluasi menunjukkan bahwa K-Means Tuned menjadi model terbaik berdasarkan nilai Silhouette dan Davies-Bouldin. GMM juga mengalami peningkatan setelah proses tuning, sedangkan MLP Autoencoder unggul pada nilai Calinski-Harabasz. Hasil tersebut digunakan sebagai bahan evaluasi untuk menentukan model yang digunakan pada tahap berikutnya, yaitu K-Means Tuned sebagai model utama dashboard.
 
 ### 7.4 Analisis Hasil
 
@@ -830,45 +833,43 @@ Secara keseluruhan, hasil penelitian menunjukkan bahwa K-Means menjadi pendekata
 ### 8.1 Kesimpulan Utama
 
 **Model Terbaik:**  
-[Sebutkan model terbaik berdasarkan evaluasi]
+K-Means Tuned.
 
 **Alasan:**  
-[Jelaskan mengapa model tersebut lebih unggul]
+K-Means memperoleh nilai Silhouette tertinggi sebesar 0,54014 dan Davies-Bouldin terendah sebesar 0,43932. Hasil tersebut menunjukkan bahwa K-Means memiliki pemisahan cluster yang lebih baik dibandingkan model lainnya.
 
 **Pencapaian Goals:**  
-[Apakah goals di Section 3.3 tercapai? Jelaskan]
-
+Tujuan proyek untuk mengelompokkan pola persebaran catatan keanekaragaman hayati di Indonesia berhasil dicapai. Hasil clustering dapat digunakan untuk melihat perbedaan pola pencatatan keanekaragaman hayati berdasarkan wilayah dan tahun.
 ### 8.2 Key Insights
 
 **Insight dari Data:**
-- [Insight 1]
-- [Insight 2]
-- [Insight 3]
+- Catatan keanekaragaman hayati memiliki persebaran yang tidak merata antarwilayah.
+- Jumlah catatan dapat berbeda pada setiap wilayah dan tahun.
+- Data yang digunakan menggambarkan pola pencatatan, bukan jumlah populasi keanekaragaman hayati sebenarnya.
 
 **Insight dari Modeling:**
-- [Insight 1]
-- [Insight 2]
+- K-Means menghasilkan pemisahan cluster terbaik berdasarkan Silhouette dan Davies-Bouldin.
+- MLP Autoencoder + K-Means memperoleh nilai Calinski-Harabasz tertinggi.
 
 ### 8.3 Ringkasan per Tahap Lifecycle
 
 | Tahap | Keputusan Kunci | Pelajaran |
 |-------|-----------------|-----------|
-| **L** – Learning Problem | [ ... ] | [ ... ] |
-| **M** – Model Design | [ ... ] | [ ... ] |
-| **O** – Optimization | [ ... ] | [ ... ] |
-| **P** – Predict & Evaluate | [ ... ] | [ ... ] |
+| **L** – Learning Problem | Menggunakan data GBIF Indonesia tahun 2015–2025. | Data perlu dipahami dan dibersihkan sebelum digunakan. |
+| **M** – Model Design | Membandingkan K-Means, GMM, dan MLP Autoencoder + K-Means. | Setiap model memiliki hasil yang berbeda. |
+| **O** – Optimization | Melakukan tuning parameter pada model. | Pengaturan parameter dapat memengaruhi hasil clustering. |
+| **P** – Predict & Evaluate | Memilih K-Means sebagai model utama. | Evaluasi beberapa metrik membantu menentukan model yang sesuai. |
 
 ### 8.4 Kontribusi Proyek
 
 **Manfaat praktis:**  
-[Jelaskan bagaimana proyek ini dapat digunakan di dunia nyata]
+Proyek ini dapat membantu melihat pola persebaran catatan keanekaragaman hayati di Indonesia sehingga wilayah dengan pencatatan yang berbeda dapat lebih mudah dikenali.
 
 **Kontribusi terhadap SDGs:**  
-[Jelaskan secara jujur dan terukur bagaimana hasil proyek mendukung target SDG yang dipilih (Bab 2.2), serta keterbatasan kontribusinya]
+Proyek ini mendukung SDG 15 (Life on Land), khususnya dalam penyediaan informasi terkait keanekaragaman hayati di Indonesia. Namun, hasilnya masih terbatas pada analisis catatan yang tersedia dan belum dapat menggambarkan kondisi populasi spesies secara langsung.
 
 **Pembelajaran yang didapat:**  
-[Jelaskan apa yang Anda pelajari dari proyek ini]
-
+Melalui proyek ini, kami belajar mengolah data, melakukan clustering, membandingkan beberapa model, melakukan tuning, serta mengevaluasi hasil untuk menentukan model yang paling sesuai.
 ---
 
 ## 9. FUTURE WORK (Opsional)
@@ -877,25 +878,25 @@ Saran pengembangan untuk proyek selanjutnya:
 ** Centang Sesuai dengan saran anda **
 
 **Data:**
-- [ ] Mengumpulkan lebih banyak data
-- [ ] Menambah variasi data
-- [ ] Feature engineering lebih lanjut
+- [x] Mengumpulkan lebih banyak data
+- [x] Menambah variasi data
+- [x] Feature engineering lebih lanjut
 
 **Model:**
 - [ ] Mencoba arsitektur DL yang lebih kompleks
-- [ ] Hyperparameter tuning lebih ekstensif
+- [X] Hyperparameter tuning lebih ekstensif
 - [ ] Ensemble methods (combining models)
 - [ ] Transfer learning dengan model yang lebih besar
 
 **Deployment:**
 - [ ] Membuat API (Flask/FastAPI)
-- [ ] Membuat web application (Streamlit/Gradio)
+- [X] Membuat web application (Streamlit/Gradio)
 - [ ] Containerization dengan Docker
 - [ ] Deploy ke cloud (Heroku, GCP, AWS)
 
 **Optimization:**
 - [ ] Model compression (pruning, quantization)
-- [ ] Improving inference speed
+- [x] Improving inference speed
 - [ ] Reducing model size
 
 ---
@@ -956,10 +957,10 @@ transformers==4.30.0  # untuk BERT, dll
 ```
 
 ### 10.3 Reproducibility Checklist
-- [ ] Random seed ditetapkan (misal 42) di semua library
-- [ ] Notebook dapat dijalankan ulang dari awal sampai akhir
-- [ ] Test set tidak dipakai saat training/tuning
-- [ ] Versi library tercatat
+- [x] Random seed ditetapkan (misal 42) di semua library
+- [x] Notebook dapat dijalankan ulang dari awal sampai akhir
+- [x] Test set tidak dipakai saat training/tuning
+- [X] Versi library tercatat
 
 ---
 
