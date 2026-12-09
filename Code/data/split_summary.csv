@@ -1,0 +1,4 @@
+Subset,Jumlah sampel,Persentase,Jumlah blok spasial
+Training,4744,63.54989953114535,135
+Validation,1505,20.16075016744809,29
+Test,1216,16.289350301406564,29

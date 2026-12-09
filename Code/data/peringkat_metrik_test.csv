@@ -1,0 +1,2 @@
+Model,Silhouette,Davies-Bouldin,Calinski-Harabasz,Rank Silhouette,Rank DBI,Rank CH,Rata-rata rank
+K-Means,0.540140488666691,0.4393200593825981,1032.651889132143,1.0,1.0,2.0,1.3333333333333333

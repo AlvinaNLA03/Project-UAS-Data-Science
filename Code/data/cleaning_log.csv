@@ -1,0 +1,5 @@
+Tahap penyaringan,Jumlah baris dikeluarkan,Sisa baris
+Duplikasi gbifID,0,2022875
+Bukan countryCode ID,0,2022875
+Bukan taxonRank SPECIES,333318,1689557
+Spesies/koordinat/tahun tidak valid atau di luar periode,0,1689557

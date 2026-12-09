@@ -1,0 +1,2 @@
+Model,Training time (detik),Inference time test (detik),Inference (ms/sampel)
+K-Means,0.3913244640000073,0.0011381510000205,0.0009359794408063
