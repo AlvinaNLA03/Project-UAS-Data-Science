@@ -1,4 +1,3 @@
-
 ## INFORMASI PROYEK
 
 **Judul Proyek:**  
@@ -709,7 +708,18 @@ Accuracy tidak digunakan karena dataset tidak memiliki label kelas sebenarnya (g
 ```
 
 **Confusion Matrix / Visualization:**  
-[Insert gambar jika ada]
+1. **Distribusi Cluster Test – K-Means Tuned
+   
+   <img width="1050" height="600" alt="image" src="https://github.com/user-attachments/assets/06e21ad0-5098-483a-803b-a78979d53500" />
+   
+2. **PCA Test – K-Means
+   
+   <img width="1050" height="750" alt="image" src="https://github.com/user-attachments/assets/0c49a41b-ad68-41a8-aafd-9ec6b12d175b" />
+   
+3. **Persebaran Cluster Test – K-Means
+   
+   <img width="1050" height="750" alt="image" src="https://github.com/user-attachments/assets/d61f231a-dd9f-4776-983e-e47ecc13e74a" />
+
 
 #### 7.2.2 Model 2 (Advanced/ML)
 
@@ -721,7 +731,18 @@ Accuracy tidak digunakan karena dataset tidak memiliki label kelas sebenarnya (g
 ```
 
 **Confusion Matrix / Visualization:**  
-[Insert gambar jika ada]
+1. **Distribusi Cluster Test – GMM Tuned
+   
+   <img width="1050" height="600" alt="image" src="https://github.com/user-attachments/assets/5b8d0221-1d07-453a-85cb-3f93ad49ae07" />
+
+2. **PCA Test – GMM
+   
+   <img width="1050" height="750" alt="image" src="https://github.com/user-attachments/assets/b56894a0-518b-4a14-b158-d174e967d99b" />
+
+3. **Persebaran Cluster Test – GMM
+   
+   <img width="1050" height="750" alt="image" src="https://github.com/user-attachments/assets/b036a6fc-f422-4253-8e04-c3bce114b7a2" />
+
 
 **Feature Importance (jika applicable):**  
 [Insert plot feature importance untuk tree-based models]
@@ -736,10 +757,25 @@ Accuracy tidak digunakan karena dataset tidak memiliki label kelas sebenarnya (g
 ```
 
 **Confusion Matrix / Visualization:**  
-[Insert gambar jika ada]
+1. **Distribusi Cluster Test – MLP Autoencoder + K-Means
+   
+   <img width="1050" height="600" alt="image" src="https://github.com/user-attachments/assets/4c7cd08a-ea8d-408b-a135-fc29dadc522b" />
+   
+2. **PCA Test – MLP Autoencoder + K-Means
+   
+   <img width="1050" height="750" alt="image" src="https://github.com/user-attachments/assets/c15b0f81-d9dc-4ca1-9162-0c5272a572b7" />
+   
+3. **Persebaran Cluster Test – MLP Autoencoder + K-Means
+   <img width="1200" height="750" alt="image" src="https://github.com/user-attachments/assets/5cba8d48-b633-4ef6-a6b8-d3ed4cd77238" />
+
 
 **Training History:**  
-[Sudah diinsert di Section 6.3.6]
+1. **Training & Validation Loss** per epoch
+   
+<img src="/IMG/Training dan validation loss.png" width="300" alt="grafik">
+
+2. **Training & Validation Accuracy/Metric** per epoch
+<img src="/IMG/Training dan validation MAE.png" width="300" alt="grafik">
 
 **Test Set Predictions:**  
 [Tampilkan minimal 5 contoh prediksi benar dan salah]
