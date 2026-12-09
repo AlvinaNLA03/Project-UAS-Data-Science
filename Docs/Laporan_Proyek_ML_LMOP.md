@@ -539,7 +539,7 @@ Model Advanced GMM dilatih menggunakan data training dan kemudian diterapkan pad
 
 #### 6.3.1 Deskripsi Model  **[M]**
 
-**Nama Model:** [Nama arsitektur, misal: CNN / LSTM / MLP]
+**Nama Model:** MLP Autoencoder + K-Means latent
 
 ** (Centang) Jenis Deep Learning: **
 - [x] Multilayer Perceptron (MLP) - untuk tabular
@@ -551,7 +551,7 @@ Model Advanced GMM dilatih menggunakan data training dan kemudian diterapkan pad
 - [ ] Neural Collaborative Filtering - untuk recommender
 
 **Alasan Pemilihan:**  
-Di pilih karena dataset berbentuk tabel dengan sembilan fitur numerik. Model ini dapat mempelajari pola hubungan antarfitur dan membangun kembali data masukan tanpa membutuhkan label kelas.
+Pendekatan ini dipilih karena data proyek berbentuk tabular dan tidak memiliki label kelas. Autoencoder dapat mempelajari hubungan antarfitur melalui proses rekonstruksi, sedangkan K-Means pada ruang laten menghasilkan label cluster.
 
 #### 6.3.2 Arsitektur Model, Hypothesis Space & Inductive Bias  **[M]**
 
